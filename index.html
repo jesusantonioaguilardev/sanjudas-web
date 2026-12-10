@@ -17,8 +17,8 @@
   --serif:'Fraunces',Georgia,serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{font-family:'Montserrat',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:80px;overflow-x:clip}
+body{font-family:'Montserrat',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;overflow-x:clip;max-width:100%;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 .wrap{width:min(1140px,90%);margin-inline:auto}
@@ -72,7 +72,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px
 .hero .badge{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;font-weight:600;color:var(--blue-d);background:var(--blue-l);padding:8px 16px;border-radius:999px;margin-bottom:26px}
 .hero .badge i{width:8px;height:8px;border-radius:50%;background:var(--green)}
 .hero h1{font-size:clamp(2.5rem,5vw,4rem);margin-bottom:22px}
-.hero h1 em{font-style:italic;color:var(--blue);position:relative;white-space:nowrap}
+.hero h1 em{font-style:italic;color:var(--blue);position:relative}
 .hero h1 em::after{content:"";position:absolute;left:0;bottom:2px;height:.14em;width:100%;background:var(--gold);opacity:.7;border-radius:4px;transform:scaleX(0);transform-origin:left;animation:draw 1s .9s var(--ease) forwards;z-index:-1}
 @keyframes draw{to{transform:scaleX(1)}}
 .hero p.sub{font-size:1.1rem;color:var(--muted);max-width:50ch;margin-bottom:34px}
@@ -200,7 +200,7 @@ footer .brand img{background:#fff;border-radius:50%;padding:4px}
   .hero-media .note{left:10px}
   .about-photo{max-width:440px}
   .cards3,.plans{grid-template-columns:1fr}
-  .trust .wrap{grid-template-columns:1fr 1fr}
+  .trust .wrap{grid-template-columns:1fr 1fr;width:100%}
   .trust div:nth-child(2){border-right:0}
   .trust div:nth-child(-n+2){border-bottom:1px solid var(--line)}
   .timeline{grid-template-columns:1fr 1fr;row-gap:40px}
@@ -209,6 +209,20 @@ footer .brand img{background:#fff;border-radius:50%;padding:4px}
   .links{position:fixed;inset:0 0 0 auto;width:min(300px,82vw);flex-direction:column;justify-content:center;gap:26px;background:#fff;box-shadow:-20px 0 60px rgba(0,0,0,.12);transform:translateX(105%);transition:transform .5s var(--ease)}
   .links.open{transform:none}
   .links a:not(.btn){font-size:1.05rem}
+}
+@media(max-width:560px){
+  .wrap{width:90%}
+  .hero{padding:104px 0 60px}
+  .hero h1{font-size:2.2rem}
+  .hero-media .note{left:8px;right:8px;bottom:16px;padding:12px 14px}
+  .hero-media::before{left:-10px}
+  .trust div{padding:20px 14px;gap:10px;font-size:.78rem;min-width:0}
+  .trust svg{width:24px;height:24px}
+  .brand span{font-size:.95rem}
+  .brand small{letter-spacing:.1em;font-size:.52rem}
+  .brand img{width:40px;height:40px}
+  .excl{padding:24px 22px}
+  .cta-panel{padding:38px 26px}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -238,7 +252,6 @@ footer .brand img{background:#fff;border-radius:50%;padding:4px}
 <header class="hero" id="inicio">
   <div class="wrap hero-grid">
     <div>
-      <div class="badge anim" style="--i:0"><i></i> Hermosillo, Sonora · Atención accesible</div>
       <h1 class="anim" style="--i:1">Acompañamos tu <em>recuperación,</em> sin importar tu camino</h1>
       <p class="sub anim" style="--i:2">Centro especializado en adicciones, patología dual y salud mental. Un equipo profesional con enfoque humanista, inclusivo y espiritual, a un costo accesible.</p>
       <div class="cta anim" style="--i:3">
@@ -268,7 +281,6 @@ footer .brand img{background:#fff;border-radius:50%;padding:4px}
   <div class="wrap about-grid">
     <div class="about-photo reveal"><img loading="lazy" alt="Sesión de acompañamiento psicológico" src="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?auto=format&fit=crop&w=900&q=75"></div>
     <div class="about-text reveal" style="--d:.12s">
-      <span class="eyebrow">Fundación San Judas Tadeo</span>
       <h2>Una asociación civil al servicio de tu bienestar</h2>
       <p class="lead">Nos dedicamos a promover, proteger y mejorar el bienestar psicológico y emocional de las personas, con un enfoque humanista, inclusivo y comunitario.</p>
       <h3>¿Qué hacemos?</h3>
@@ -281,7 +293,7 @@ footer .brand img{background:#fff;border-radius:50%;padding:4px}
 <!-- ESENCIA -->
 <section class="essence">
   <div class="wrap">
-    <div class="center reveal"><span class="eyebrow">Nuestra esencia</span><h2>Lo que nos guía</h2></div>
+    <div class="center reveal"><h2>Lo que nos guía</h2></div>
     <div class="cards3">
       <article class="card reveal"><span class="n">01</span><h3>Misión</h3><p>Brindar atención integral, accesible y de calidad a personas que enfrentan problemas de salud mental y adicciones, promoviendo su salud emocional, la espiritualidad, la fe y su desarrollo personal a través de programas de rehabilitación.</p></article>
       <article class="card reveal" style="--d:.12s"><span class="n">02</span><h3>Visión</h3><p>Ser la organización en el ámbito de la rehabilitación reconocida por su compromiso humano, enfoque profesional y espiritual para lograr un impacto positivo en la construcción de una sociedad empática, informada y libre de estigmas.</p></article>
@@ -293,7 +305,7 @@ footer .brand img{background:#fff;border-radius:50%;padding:4px}
 <!-- PROGRAMAS -->
 <section id="programas">
   <div class="wrap">
-    <div class="center reveal"><span class="eyebrow">Modelo de tratamiento</span><h2>Programas pensados para cada etapa</h2>
+    <div class="center reveal"><h2>Programas pensados para cada etapa</h2>
     <p class="lead">Tratamientos actualizados y basados en evidencia científica, con el acompañamiento humanista de la espiritualidad. Con el apoyo de la Fundación, la inversión es mucho menor al costo regular.</p></div>
 
     <div class="plans">
@@ -351,7 +363,7 @@ footer .brand img{background:#fff;border-radius:50%;padding:4px}
 <!-- PROCESO -->
 <section class="journey" id="proceso">
   <div class="wrap">
-    <div class="center reveal"><span class="eyebrow">Tu recorrido</span><h2>Un proceso acompañado, paso a paso</h2><p class="lead">Cada etapa tiene un objetivo claro y un equipo que te acompaña.</p></div>
+    <div class="center reveal"><h2>Un proceso acompañado, paso a paso</h2><p class="lead">Cada etapa tiene un objetivo claro y un equipo que te acompaña.</p></div>
     <div class="timeline reveal" id="timeline">
       <div class="fill"></div>
       <div class="step"><div class="num">1</div><h3>Primer contacto</h3><p>Nos escribes o llamas y conversamos sobre tu situación, sin juicios.</p></div>
@@ -365,7 +377,7 @@ footer .brand img{background:#fff;border-radius:50%;padding:4px}
 <!-- FAQ -->
 <section id="preguntas">
   <div class="wrap faq-wrap">
-    <div class="reveal"><span class="eyebrow">Preguntas frecuentes</span><h2>Resolvemos tus dudas</h2><p class="lead">Si no encuentras lo que buscas, escríbenos por WhatsApp y te respondemos con gusto.</p><br><a class="btn outline" href="https://wa.me/526623801212" target="_blank" rel="noopener">Preguntar por WhatsApp</a></div>
+    <div class="reveal"><h2>Resolvemos tus dudas</h2><p class="lead">Si no encuentras lo que buscas, escríbenos por WhatsApp y te respondemos con gusto.</p><br><a class="btn outline" href="https://wa.me/526623801212" target="_blank" rel="noopener">Preguntar por WhatsApp</a></div>
     <div class="reveal" style="--d:.1s">
       <details open><summary>¿Cuánto dura el tratamiento residencial?</summary><div class="ans">El programa básico dura 12 semanas: 4 de desintoxicación y 8 de evaluación y rehabilitación, con internamiento. Después se puede continuar con el programa de medio camino y ambulatorio, de 3 a 12 meses.</div></details>
       <details><summary>¿Qué incluye el programa?</summary><div class="ans">Alimentación balanceada 3 veces al día, habitación compartida, manejo del síndrome de abstinencia, evaluaciones médicas y psiquiátricas, consulta de psicología y consejería semanal, trabajos terapéuticos en grupo, entrenamiento físico y talleres de prevención de recaídas.</div></details>
@@ -380,7 +392,6 @@ footer .brand img{background:#fff;border-radius:50%;padding:4px}
 <section class="contact" id="contacto">
   <div class="wrap contact-grid">
     <div class="reveal">
-      <span class="eyebrow">Contacto</span>
       <h2>Tu transformación empieza aquí</h2>
       <p class="lead">Deja que te ayudemos. Da el primer paso hoy: te escuchamos.</p>
       <div class="contact-list">
