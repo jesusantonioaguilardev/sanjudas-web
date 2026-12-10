@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Centro de Rehabilitación San Judas Tadeo · Hermosillo, Sonora</title>
+<meta name="description" content="Acompañamos tu recuperación, sin importar tu camino. Centro de rehabilitación en Hermosillo, Sonora: adicciones, patología dual y salud mental a un costo accesible.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#4F8FD0; --blue-d:#2F5F96; --blue-l:#DCEAF8;
+  --gold:#EDC85C; --gold-d:#C9A23A;
+  --green:#5E9E4F; --brown:#7A4B35;
+  --cream:#FBF7F0; --ink:#1B2430; --muted:#5B6574;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Montserrat',system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.65;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,92%);margin-inline:auto}
+section{padding:110px 0;position:relative}
+h1,h2,h3{line-height:1.12;font-weight:800;letter-spacing:-.01em}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--blue-d);margin-bottom:14px}
+.eyebrow::before{content:"";display:inline-block;width:34px;height:3px;background:var(--gold);vertical-align:middle;margin-right:12px;border-radius:2px}
+h2{font-size:clamp(1.9rem,4vw,3rem);margin-bottom:18px}
+h2 em{font-style:normal;color:var(--blue)}
+.lead{color:var(--muted);font-size:1.08rem;max-width:62ch}
+
+/* ---------- Reveal ---------- */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.reveal.left{transform:translateX(-50px)}
+.reveal.right{transform:translateX(50px)}
+.reveal.zoom{transform:scale(.92)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- Progress + Nav ---------- */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--blue));z-index:100}
+nav{position:fixed;inset:0 0 auto 0;z-index:90;padding:16px 0;transition:background .4s,box-shadow .4s,padding .4s}
+nav.scrolled{background:rgba(251,247,240,.92);backdrop-filter:blur(10px);box-shadow:0 6px 30px rgba(31,50,80,.09);padding:9px 0}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;color:#fff;transition:color .4s}
+.brand img{width:46px;height:46px;object-fit:contain;background:#fff;border-radius:50%;padding:4px}
+.brand span{font-size:.85rem;line-height:1.15}
+.brand small{display:block;font-weight:600;font-size:.62rem;letter-spacing:.14em;opacity:.85}
+nav.scrolled .brand{color:var(--blue-d)}
+.links{display:flex;align-items:center;gap:30px;list-style:none}
+.links a{font-size:.85rem;font-weight:600;color:#fff;position:relative;transition:color .3s}
+nav.scrolled .links a{color:var(--ink)}
+.links a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.links a:not(.btn):hover::after{transform:scaleX(1)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;border-radius:999px;font-weight:700;font-size:.92rem;background:var(--gold);color:var(--ink)!important;box-shadow:0 8px 24px rgba(237,200,92,.4);transition:transform .3s var(--ease),box-shadow .3s}
+.btn:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 14px 30px rgba(237,200,92,.55)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:#fff!important;border:2px solid rgba(255,255,255,.7);box-shadow:none}
+.btn.ghost:hover{background:rgba(255,255,255,.15)}
+.btn.blue{background:var(--blue);color:#fff!important;box-shadow:0 8px 24px rgba(79,143,208,.4)}
+.burger{display:none;background:none;border:0;width:34px;height:26px;position:relative;cursor:pointer}
+.burger i{position:absolute;left:0;width:100%;height:3px;border-radius:3px;background:#fff;transition:.3s}
+nav.scrolled .burger i{background:var(--blue-d)}
+.burger i:nth-child(1){top:2px}.burger i:nth-child(2){top:11px}.burger i:nth-child(3){top:20px}
+.burger.open i:nth-child(1){top:11px;transform:rotate(45deg)}
+.burger.open i:nth-child(2){opacity:0}
+.burger.open i:nth-child(3){top:11px;transform:rotate(-45deg)}
+
+/* ---------- Hero ---------- */
+.hero{min-height:100svh;display:flex;align-items:center;color:#fff;padding:140px 0 100px;overflow:hidden;isolation:isolate}
+.hero-bg{position:absolute;inset:-8% 0;background:
+  linear-gradient(115deg,rgba(32,70,120,.9) 0%,rgba(47,95,150,.72) 45%,rgba(79,143,208,.35) 100%),
+  url("https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1900&q=70") center/cover,
+  linear-gradient(135deg,#2F5F96,#4F8FD0);
+  z-index:-2;will-change:transform}
+.blob{position:absolute;border-radius:50%;filter:blur(2px);z-index:-1;opacity:.85}
+.blob.b1{width:420px;height:420px;right:-120px;top:12%;background:radial-gradient(circle at 30% 30%,rgba(237,200,92,.55),rgba(237,200,92,0) 70%);animation:float 11s ease-in-out infinite}
+.blob.b2{width:300px;height:300px;left:-90px;bottom:-60px;background:radial-gradient(circle at 60% 40%,rgba(255,255,255,.25),rgba(255,255,255,0) 70%);animation:float 14s ease-in-out infinite reverse}
+.blob.b3{width:140px;height:140px;right:22%;bottom:16%;background:radial-gradient(circle,rgba(94,158,79,.5),rgba(94,158,79,0) 70%);animation:float 9s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-26px,-34px) scale(1.07)}}
+.hero-inner{display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:8px 18px;border-radius:999px;font-size:.78rem;font-weight:600;letter-spacing:.06em;margin-bottom:26px;backdrop-filter:blur(6px)}
+.tag .dot{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(237,200,92,.8);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 12px rgba(237,200,92,0)}100%{box-shadow:0 0 0 0 rgba(237,200,92,0)}}
+.hero h1{font-size:clamp(2.5rem,6.2vw,4.9rem);font-weight:900;margin-bottom:8px}
+.hero h1 .line{display:block;overflow:hidden}
+.hero h1 .line span{display:inline-block;transform:translateY(110%);animation:rise 1s var(--ease) forwards}
+.hero h1 .line:nth-child(2) span{animation-delay:.12s}
+.hero h1 .line:nth-child(3) span{animation-delay:.24s}
+.hero h1 .gold{color:var(--gold)}
+@keyframes rise{to{transform:none}}
+.hero p.sub{font-size:1.18rem;max-width:48ch;margin:22px 0 38px;opacity:0;animation:fade 1s .6s var(--ease) forwards}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px;opacity:0;animation:fade 1s .8s var(--ease) forwards}
+@keyframes fade{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.hero-card{position:relative;justify-self:center;opacity:0;animation:fade 1.2s .5s var(--ease) forwards}
+.hero-card .logo-badge{width:min(340px,80vw);aspect-ratio:1;background:#fff;border-radius:42% 58% 55% 45%/48% 42% 58% 52%;padding:34px;display:grid;place-items:center;box-shadow:0 30px 80px rgba(10,30,60,.35);animation:morph 12s ease-in-out infinite}
+.hero-card img{width:100%;height:100%;object-fit:contain}
+@keyframes morph{0%,100%{border-radius:42% 58% 55% 45%/48% 42% 58% 52%}50%{border-radius:58% 42% 45% 55%/42% 56% 44% 58%}}
+.hero-card::before{content:"";position:absolute;inset:-18px;border:2px dashed rgba(237,200,92,.7);border-radius:50%;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);width:26px;height:42px;border:2px solid rgba(255,255,255,.7);border-radius:20px}
+.scroll-hint::after{content:"";position:absolute;top:8px;left:50%;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:wheel 1.8s infinite}
+@keyframes wheel{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(16px)}}
+
+/* ---------- Marquee ---------- */
+.marquee{background:var(--gold);color:var(--ink);overflow:hidden;padding:15px 0;font-weight:700;font-size:.9rem;letter-spacing:.1em;text-transform:uppercase}
+.marquee div{display:flex;width:max-content;animation:scroll 32s linear infinite}
+.marquee span{padding:0 28px;white-space:nowrap}
+.marquee span::after{content:"✦";margin-left:56px;color:var(--blue-d)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ---------- About ---------- */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.photo-frame{position:relative}
+.photo-frame .img{border-radius:36px 120px 36px 36px;overflow:hidden;box-shadow:0 30px 60px rgba(31,50,80,.2);aspect-ratio:4/5;background:linear-gradient(135deg,var(--blue-l),var(--blue))}
+.photo-frame img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.photo-frame:hover img{transform:scale(1.06)}
+.photo-frame::before{content:"";position:absolute;width:62%;height:62%;right:-22px;bottom:-22px;background:var(--gold);border-radius:36px;z-index:-1}
+.photo-frame .float-chip{position:absolute;left:-26px;bottom:44px;background:#fff;border-radius:18px;padding:16px 22px;box-shadow:0 16px 40px rgba(31,50,80,.18);font-weight:700;font-size:.88rem;animation:bob 5s ease-in-out infinite}
+.photo-frame .float-chip b{display:block;font-size:1.5rem;color:var(--blue)}
+@keyframes bob{50%{transform:translateY(-12px)}}
+.about-text h3{font-size:1.25rem;margin:26px 0 8px;color:var(--blue-d)}
+.about-text p{color:var(--muted)}
+.pillars{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.pillars span{background:var(--blue-l);color:var(--blue-d);font-weight:600;font-size:.82rem;padding:9px 18px;border-radius:999px;transition:.3s var(--ease)}
+.pillars span:hover{background:var(--blue);color:#fff;transform:translateY(-3px)}
+
+/* ---------- Mission ---------- */
+.mvo{background:linear-gradient(180deg,#fff,var(--cream))}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:50px}
+.card{background:#fff;border-radius:28px;padding:38px 32px;box-shadow:0 10px 40px rgba(31,50,80,.07);position:relative;overflow:hidden;transition:transform .5s var(--ease),box-shadow .5s}
+.card::before{content:"";position:absolute;left:0;top:0;height:5px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.card:hover{transform:translateY(-10px);box-shadow:0 26px 60px rgba(31,50,80,.14)}
+.card:hover::before{transform:scaleX(1)}
+.card .ico{width:60px;height:60px;border-radius:18px;background:var(--blue-l);display:grid;place-items:center;margin-bottom:22px;transition:.5s var(--ease)}
+.card:hover .ico{background:var(--blue);transform:rotate(-8deg) scale(1.1)}
+.card:hover .ico svg{stroke:#fff}
+.ico svg{width:30px;height:30px;stroke:var(--blue-d);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:stroke .4s}
+.card h3{font-size:1.45rem;margin-bottom:12px}
+.card p{color:var(--muted);font-size:.96rem}
+
+/* ---------- Programs ---------- */
+.programs{background:var(--blue);color:#fff;overflow:hidden}
+.programs::before,.programs::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.07)}
+.programs::before{width:620px;height:620px;right:-240px;top:-160px}
+.programs::after{width:420px;height:420px;left:-170px;bottom:-140px}
+.programs .eyebrow{color:var(--gold)}
+.programs h2 em{color:var(--gold)}
+.programs .lead{color:rgba(255,255,255,.88)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:56px;position:relative;z-index:1}
+.plan{background:#fff;color:var(--ink);border-radius:30px;padding:38px 32px;display:flex;flex-direction:column;position:relative;transition:transform .5s var(--ease),box-shadow .5s;transform-style:preserve-3d}
+.plan:hover{box-shadow:0 36px 70px rgba(10,30,60,.35)}
+.plan.featured{outline:4px solid var(--gold)}
+.ribbon{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--ink);font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:7px 18px;border-radius:999px;white-space:nowrap}
+.plan h3{font-size:1.35rem;color:var(--blue-d);margin-bottom:6px}
+.plan .dur{font-size:.82rem;font-weight:700;color:var(--green);margin-bottom:16px}
+.plan .goal{font-size:.92rem;color:var(--muted);margin-bottom:18px}
+.plan ul{list-style:none;margin-bottom:26px;flex:1}
+.plan li{position:relative;padding-left:28px;font-size:.9rem;margin-bottom:9px}
+.plan li::before{content:"";position:absolute;left:0;top:5px;width:16px;height:16px;border-radius:50%;background:var(--blue-l) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232F5F96' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/10px no-repeat}
+.price{border-top:2px dashed var(--blue-l);padding-top:20px}
+.price small{display:block;font-size:.75rem;font-weight:600;color:var(--muted)}
+.price .old{text-decoration:line-through;color:#a0a8b4;font-weight:700}
+.price .now{font-size:2.5rem;font-weight:900;color:var(--blue-d);line-height:1.1}
+.price .now sup{font-size:1.1rem;margin-right:2px;vertical-align:top;position:relative;top:.45em}
+.excl{margin-top:50px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:24px;padding:28px 34px;position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+.excl strong{font-size:1rem;flex:1 1 100%}
+.excl span{font-size:.88rem;display:flex;align-items:center;gap:9px}
+.excl span::before{content:"+";display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--gold);color:var(--ink);font-weight:800;font-size:.85rem}
+
+/* ---------- Journey ---------- */
+.journey{background:#fff}
+.timeline{position:relative;margin-top:60px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.timeline::before{content:"";position:absolute;top:34px;left:8%;right:8%;height:4px;background:var(--blue-l);border-radius:4px}
+.timeline .fill{position:absolute;top:34px;left:8%;height:4px;width:0;background:linear-gradient(90deg,var(--gold),var(--blue));border-radius:4px;transition:width 2s var(--ease)}
+.timeline.in .fill{width:84%}
+.step{text-align:center;position:relative}
+.step .num{width:70px;height:70px;margin:0 auto 20px;border-radius:50%;background:#fff;border:4px solid var(--blue-l);display:grid;place-items:center;font-weight:900;font-size:1.4rem;color:var(--blue-d);position:relative;z-index:1;transition:.5s var(--ease)}
+.step:hover .num{background:var(--blue);color:#fff;border-color:var(--gold);transform:scale(1.12)}
+.step h3{font-size:1.05rem;margin-bottom:6px}
+.step p{font-size:.88rem;color:var(--muted)}
+
+/* ---------- Stats ---------- */
+.stats{background:linear-gradient(120deg,var(--blue-d),var(--blue));color:#fff;padding:80px 0}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.stat b{display:block;font-size:clamp(2.2rem,5vw,3.6rem);font-weight:900;color:var(--gold);line-height:1.1}
+.stat span{font-size:.9rem;font-weight:500;opacity:.92}
+
+/* ---------- Contact ---------- */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:stretch}
+.contact-list{display:grid;gap:18px;margin-top:32px}
+.c-item{display:flex;gap:18px;align-items:center;background:#fff;border-radius:22px;padding:20px 24px;box-shadow:0 8px 30px rgba(31,50,80,.07);transition:transform .4s var(--ease),box-shadow .4s}
+.c-item:hover{transform:translateX(10px);box-shadow:0 16px 40px rgba(31,50,80,.13)}
+.c-item .ico{width:54px;height:54px;border-radius:50%;background:var(--blue);display:grid;place-items:center;flex:none}
+.c-item .ico svg{width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.c-item small{display:block;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.c-item b{font-size:1.05rem}
+.cta-panel{background:linear-gradient(150deg,var(--blue-d),var(--blue));color:#fff;border-radius:36px;padding:50px 42px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.cta-panel::after{content:"";position:absolute;width:300px;height:300px;right:-90px;top:-90px;border-radius:50%;background:radial-gradient(circle,rgba(237,200,92,.5),transparent 70%);animation:float 10s ease-in-out infinite}
+.cta-panel h2{font-size:clamp(1.7rem,3vw,2.4rem);position:relative}
+.cta-panel p{opacity:.92;margin-bottom:28px;position:relative}
+.cta-panel .btn{align-self:flex-start;position:relative}
+.cta-panel .ig{margin-top:26px;font-weight:700;color:var(--gold);position:relative;font-size:1.05rem}
+
+/* ---------- Footer / FAB ---------- */
+footer{background:var(--ink);color:rgba(255,255,255,.75);padding:44px 0;text-align:center;font-size:.85rem}
+footer img{width:70px;height:70px;object-fit:contain;background:#fff;border-radius:50%;padding:6px;margin:0 auto 14px}
+.fab{position:fixed;right:22px;bottom:22px;z-index:95;width:62px;height:62px;border-radius:50%;background:#25D366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(37,211,102,.5);transition:transform .3s var(--ease)}
+.fab:hover{transform:scale(1.12) rotate(-6deg)}
+.fab::before{content:"";position:absolute;inset:0;border-radius:50%;background:#25D366;animation:ring 2.4s infinite;z-index:-1}
+@keyframes ring{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.9);opacity:0}}
+.fab svg{width:32px;height:32px;fill:#fff}
+
+/* ---------- Responsive ---------- */
+@media(max-width:980px){
+  section{padding:80px 0}
+  .hero-inner,.about-grid,.contact-grid{grid-template-columns:1fr}
+  .hero-card{order:-1}
+  .hero-card .logo-badge{width:200px;padding:20px}
+  .cards3,.plans{grid-template-columns:1fr}
+  .timeline{grid-template-columns:1fr 1fr;row-gap:40px}
+  .timeline::before,.timeline .fill{display:none}
+  .stat-grid{grid-template-columns:1fr 1fr;row-gap:34px}
+  .photo-frame{max-width:440px;margin:0 auto}
+  .burger{display:block}
+  .links{position:fixed;inset:0 0 0 auto;width:min(300px,80vw);flex-direction:column;justify-content:center;gap:28px;background:var(--blue-d);transform:translateX(100%);transition:transform .5s var(--ease)}
+  .links.open{transform:none}
+  .links a{color:#fff!important;font-size:1.1rem}
+  .burger{z-index:2}
+  .burger.open i{background:#fff}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+  .hero h1 .line span{transform:none}
+  .hero p.sub,.hero .cta,.hero-card{opacity:1}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<nav id="nav">
+  <div class="wrap">
+    <a href="#inicio" class="brand"><img src="assets/logo.png" alt="Logo San Judas Tadeo"><span>SAN JUDAS TADEO<small>CENTRO DE REHABILITACIÓN</small></span></a>
+    <button class="burger" id="burger" aria-label="Abrir menú"><i></i><i></i><i></i></button>
+    <ul class="links" id="links">
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#programas">Programas</a></li>
+      <li><a href="#proceso">Proceso</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+      <li><a class="btn" href="https://wa.me/526623801212" target="_blank" rel="noopener">WhatsApp</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="inicio">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="wrap hero-inner">
+    <div>
+      <div class="tag"><span class="dot"></span> Hermosillo, Sonora · Atención accesible</div>
+      <h1>
+        <span class="line"><span>Acompañamos</span></span>
+        <span class="line"><span>tu <span class="gold">recuperación,</span></span></span>
+        <span class="line"><span>sin importar tu camino</span></span>
+      </h1>
+      <p class="sub">Centro especializado en adicciones, patología dual y salud mental, con enfoque humanista, profesional y espiritual.</p>
+      <div class="cta">
+        <a class="btn" href="https://wa.me/526623801212" target="_blank" rel="noopener">Escríbenos por WhatsApp →</a>
+        <a class="btn ghost" href="#programas">Ver programas</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="logo-badge"><img src="assets/logo.png" alt="Centro de Rehabilitación San Judas Tadeo"></div>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"></div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div>
+    <span>Adicciones</span><span>Patología dual</span><span>Salud mental</span><span>Acompañamiento humano</span><span>Espiritualidad</span><span>Costo accesible</span>
+    <span>Adicciones</span><span>Patología dual</span><span>Salud mental</span><span>Acompañamiento humano</span><span>Espiritualidad</span><span>Costo accesible</span>
+  </div>
+</div>
+
+<!-- NOSOTROS -->
+<section id="nosotros">
+  <div class="wrap about-grid">
+    <div class="photo-frame reveal left">
+      <div class="img"><img loading="lazy" alt="Grupo de apoyo en círculo" src="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?auto=format&fit=crop&w=900&q=75"></div>
+      <div class="float-chip"><b>100%</b>sin fines de lucro</div>
+    </div>
+    <div class="about-text reveal right">
+      <span class="eyebrow">Fundación San Judas Tadeo</span>
+      <h2>¿Quiénes <em>somos?</em></h2>
+      <p class="lead">Una asociación civil sin fines de lucro dedicada a promover, proteger y mejorar el bienestar psicológico y emocional de las personas, con un enfoque humanista, inclusivo y comunitario.</p>
+      <h3>¿Qué hacemos?</h3>
+      <p>Sabemos que la salud mental se ha convertido en un servicio de primera necesidad y que el acceso a una atención de calidad puede ser muy costoso. Por eso ofrecemos diversos tratamientos y servicios profesionales a un costo accesible.</p>
+      <div class="pillars"><span>Humanista</span><span>Inclusivo</span><span>Comunitario</span><span>Profesional</span><span>Espiritual</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MISION VISION OBJETIVO -->
+<section class="mvo">
+  <div class="wrap">
+    <div class="reveal"><span class="eyebrow">Nuestra esencia</span><h2>Lo que nos <em>mueve</em></h2></div>
+    <div class="cards3">
+      <article class="card reveal" style="--d:.05s">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></div>
+        <h3>Misión</h3>
+        <p>Brindar atención integral, accesible y de calidad a personas que enfrentan problemas de salud mental y adicciones, promoviendo su salud emocional, la espiritualidad, la fe y su desarrollo personal a través de programas de rehabilitación.</p>
+      </article>
+      <article class="card reveal" style="--d:.18s">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3>Visión</h3>
+        <p>Ser la organización en el ámbito de la rehabilitación reconocida por su compromiso humano, enfoque profesional y espiritual para lograr un impacto positivo en la construcción de una sociedad empática, informada y libre de estigmas.</p>
+      </article>
+      <article class="card reveal" style="--d:.31s">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+        <h3>Nuestro objetivo</h3>
+        <p>Contribuir a la mejora de la salud mental y la calidad de vida de las personas y comunidades mediante programas de prevención, atención, rehabilitación y sensibilización sobre el cuidado emocional y la reducción del daño del consumo problemático de sustancias.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMAS -->
+<section class="programs" id="programas">
+  <div class="wrap">
+    <div class="reveal"><span class="eyebrow">Modelo de tratamiento</span><h2>Programas <em>a tu medida</em></h2>
+    <p class="lead">Tratamientos actualizados y basados en evidencia científica, con el acompañamiento humanista de la espiritualidad. Con el apoyo de Fundación San Judas Tadeo, la inversión es mucho menor al costo regular.</p></div>
+
+    <div class="plans">
+      <article class="plan reveal" data-tilt style="--d:.05s">
+        <h3>Internamiento residencial básico</h3>
+        <div class="dur">Desintoxicación (4 sem.) + Evaluación y rehabilitación (8 sem.)</div>
+        <p class="goal">Estabilizar físicamente, abordar las causas psicológicas, emocionales y sociales del consumo y preparar el cambio.</p>
+        <ul>
+          <li>Alimentación saludable y balanceada 3 veces al día</li>
+          <li>Habitación compartida</li>
+          <li>Manejo del síndrome de abstinencia</li>
+          <li>Evaluación médica y psiquiátrica</li>
+          <li>Psicología y consejería semanal</li>
+          <li>Trabajos terapéuticos en grupo y entrenamiento físico</li>
+          <li>Taller de prevención de recaídas y plan de vida</li>
+        </ul>
+        <div class="price"><small>Costo regular <span class="old">$40,000</span></small><small>Con apoyo de la Fundación</small><div class="now"><sup>$</sup><span data-count="18000">18,000</span></div></div>
+      </article>
+
+      <article class="plan featured reveal" data-tilt style="--d:.18s">
+        <div class="ribbon">Atención más completa</div>
+        <h3>Internamiento residencial intensivo</h3>
+        <div class="dur">Incluye todo el programa básico, más familia</div>
+        <p class="goal">Fortalece el proceso involucrando a la familia como parte esencial de la recuperación.</p>
+        <ul>
+          <li>Todo lo del programa residencial básico</li>
+          <li>Terapia familiar una vez por semana</li>
+          <li>Psicoeducación a la familia y orientación telefónica</li>
+          <li>Grupo de ayuda mutua exclusivo para familias</li>
+        </ul>
+        <div class="price"><small>Inversión con apoyo de la Fundación</small><div class="now"><sup>$</sup><span data-count="25000">25,000</span></div></div>
+      </article>
+
+      <article class="plan reveal" data-tilt style="--d:.31s">
+        <h3>Medio camino y ambulatorio</h3>
+        <div class="dur">3 a 12 meses · seguimiento</div>
+        <p class="goal">Consolidar hábitos saludables, prevenir recaídas y fortalecer la autonomía. Para quienes tienen al menos 3 meses de abstinencia comprobada.</p>
+        <ul>
+          <li>Consulta médica, psicológica y de consejería cada semana</li>
+          <li>Alimentación suficiente y balanceada 3 veces al día</li>
+          <li>Trabajos terapéuticos en grupo</li>
+          <li>Antidoping semanal</li>
+        </ul>
+        <div class="price"><small>Inversión del programa</small><div class="now"><sup>$</sup><span data-count="25000">25,000</span></div></div>
+      </article>
+    </div>
+
+    <div class="excl reveal">
+      <strong>Servicios que se cobran aparte (varían según cada paciente):</strong>
+      <span>Pruebas de laboratorio</span><span>Medicamentos</span><span>Estudios especializados (rayos X, electrocardiograma, etc.)</span><span>Consultas especializadas fuera del centro</span><span>Alimentación especial</span><span>Habitaciones privadas</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section class="journey" id="proceso">
+  <div class="wrap">
+    <div class="reveal" style="text-align:center"><span class="eyebrow">Tu recorrido</span><h2>Un proceso <em>paso a paso</em></h2></div>
+    <div class="timeline reveal" id="timeline">
+      <div class="fill"></div>
+      <div class="step"><div class="num">1</div><h3>Valoración</h3><p>Nos escribes o llamas y conversamos sobre tu situación, sin juicios.</p></div>
+      <div class="step"><div class="num">2</div><h3>Desintoxicación</h3><p>4 semanas en ambiente controlado con atención médica y psiquiátrica.</p></div>
+      <div class="step"><div class="num">3</div><h3>Rehabilitación</h3><p>8 semanas de psicología, consejería, trabajo en grupo y plan de vida.</p></div>
+      <div class="step"><div class="num">4</div><h3>Medio camino</h3><p>De 3 a 12 meses de seguimiento para consolidar tu nueva vida.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="wrap stat-grid">
+    <div class="stat reveal"><b><span data-count="12">0</span></b><span>semanas de tratamiento residencial</span></div>
+    <div class="stat reveal" style="--d:.1s"><b><span data-count="3">0</span></b><span>comidas balanceadas al día</span></div>
+    <div class="stat reveal" style="--d:.2s"><b><span data-count="12">0</span></b><span>meses de seguimiento posible</span></div>
+    <div class="stat reveal" style="--d:.3s"><b><span data-count="55">0</span>%</b><span>de ahorro vs. costo regular*</span></div>
+  </div>
+  <p class="wrap reveal" style="text-align:center;margin-top:26px;font-size:.75rem;opacity:.75">*Programa residencial básico: de $40,000 a $18,000.</p>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto">
+  <div class="wrap contact-grid">
+    <div class="reveal left">
+      <span class="eyebrow">Contacto</span>
+      <h2>Tu transformación <em>empieza aquí</em></h2>
+      <p class="lead">Deja que te ayudemos. Da el primer paso hoy: te escuchamos.</p>
+      <div class="contact-list">
+        <a class="c-item" href="tel:+526623012200"><div class="ico"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div><div><small>Teléfono</small><b>+52 662 301 2200</b></div></a>
+        <a class="c-item" href="https://wa.me/526623801212" target="_blank" rel="noopener"><div class="ico"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.7-5.4A8.5 8.5 0 1 1 21 11.5z"/></svg></div><div><small>WhatsApp</small><b>+52 662 380 1212</b></div></a>
+        <a class="c-item" href="https://www.google.com/maps/search/?api=1&query=Avenida+Veracruz+57+Colonia+San+Benito+Hermosillo+Sonora+83190" target="_blank" rel="noopener"><div class="ico"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><small>Ubicación</small><b>Av. Veracruz #57, Col. San Benito</b><div style="font-size:.82rem;color:var(--muted)">Entre Concepción L. de Soria y Garmendia · Hermosillo, Sonora · C.P. 83190</div></div></a>
+      </div>
+    </div>
+    <div class="cta-panel reveal right">
+      <h2>No tienes que hacerlo solo</h2>
+      <p>Sin importar tu camino, aquí hay un equipo profesional y humano listo para acompañarte a ti y a tu familia.</p>
+      <a class="btn" href="https://wa.me/526623801212" target="_blank" rel="noopener">Hablar ahora por WhatsApp →</a>
+      <a class="ig" href="https://www.instagram.com/centrosanjudastadeo/" target="_blank" rel="noopener">Síguenos · @centrosanjudastadeo</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <img src="assets/logo.png" alt="San Judas Tadeo">
+  <p>Centro de Rehabilitación San Judas Tadeo · Fundación Centros San Judas Tadeo</p>
+  <p>Av. Veracruz #57, Col. San Benito, Hermosillo, Sonora · Tel. +52 662 301 2200</p>
+</footer>
+
+<a class="fab" href="https://wa.me/526623801212" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1a7.7 7.7 0 0 1-3.8-3.3c-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5l-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.8 3.8 0 0 0-1.2 2.8 6.6 6.6 0 0 0 1.4 3.5 15 15 0 0 0 5.8 5.1c2.1.8 2.5.7 3 .6a2.5 2.5 0 0 0 1.7-1.2 2 2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.4zM12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2z"/></svg></a>
+
+<script>
+// Barra de progreso + nav + parallax
+const nav=document.getElementById('nav'),bar=document.getElementById('progress'),heroBg=document.getElementById('heroBg');
+function onScroll(){
+  const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;
+  bar.style.width=(y/h*100)+'%';
+  nav.classList.toggle('scrolled',y>40);
+  if(y<innerHeight*1.2) heroBg.style.transform='translateY('+(y*.25)+'px) scale(1.05)';
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+// Menú móvil
+const burger=document.getElementById('burger'),links=document.getElementById('links');
+burger.onclick=()=>{burger.classList.toggle('open');links.classList.toggle('open')};
+links.querySelectorAll('a').forEach(a=>a.onclick=()=>{burger.classList.remove('open');links.classList.remove('open')});
+
+// Reveal + contadores
+function count(el){
+  const to=+el.dataset.count,dur=1600,t0=performance.now(),fmt=to>=1000;
+  (function tick(t){
+    const p=Math.min((t-t0)/dur,1),e=1-Math.pow(1-p,3),v=Math.round(to*e);
+    el.textContent=fmt?v.toLocaleString('en-US'):v;
+    if(p<1)requestAnimationFrame(tick);
+  })(t0);
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  e.target.classList.add('in');
+  e.target.querySelectorAll('[data-count]').forEach(count);
+  io.unobserve(e.target);
+}),{threshold:.18});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// Inclinación 3D en tarjetas de programas (solo con mouse)
+if(matchMedia('(hover:hover)').matches){
+  document.querySelectorAll('[data-tilt]').forEach(c=>{
+    c.addEventListener('mousemove',e=>{
+      const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      c.style.transition='box-shadow .5s';
+      c.style.transform='perspective(900px) rotateY('+x*7+'deg) rotateX('+(-y*7)+'deg) translateY(-8px)';
+    });
+    c.addEventListener('mouseleave',()=>{c.style.transition='';c.style.transform=''});
+  });
+}
+</script>
+</body>
+</html>
